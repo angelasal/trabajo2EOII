@@ -1,0 +1,4 @@
+---
+int32 messages_received
+int32 trips
+int32 most_visited_floor

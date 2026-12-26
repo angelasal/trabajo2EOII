@@ -1,0 +1,8 @@
+int32 target_floor
+---
+int32 final_floor
+float64 elapsed_time
+float64 floors_travelled
+---
+ElevatorState state
+float64 remaining
