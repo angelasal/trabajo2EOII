@@ -24,6 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'run_elevator = elevator_control.elevator_node:main',
+            'run_monitor = elevator_control.monitor_node:main',
         ],
     },
 )

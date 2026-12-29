@@ -2,7 +2,7 @@ import threading  # Para usar Lock y proteger variables compartidas entre callba
 
 import rclpy  # Libreria principal de ROS2 en Python
 from rclpy.node import Node  # Clase base para crear nodos en ROS2
-
+from rclpy.executors import ExternalShutdownException
 # Importamos nuestras interfaces propias (creadas en la Parte 1)
 from elevator_interfaces.msg import ElevatorState
 from elevator_interfaces.srv import GetStats
@@ -96,14 +96,12 @@ def main(args=None) -> None:
     rclpy.init(args=args)           # Arranca las comunicaciones de ROS2
     node = ElevatorMonitorNode()    # Crea una instancia de nuestro nodo
     try:
-        rclpy.spin(node)            # Mantiene el nodo vivo escuchando callbacks (topic y servicio)
-    except KeyboardInterrupt:       
+        rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
-        node.destroy_node()         # Limpia el nodo al terminar
-        if rclpy.ok():
-            rclpy.shutdown()        # Cierra ROS2 ordenadamente
-
+        node.destroy_node()
+        rclpy.try_shutdown()    #Comprueba si ros2 sigue activo y lo cierra de forma atómica
 
 if __name__ == '__main__':
     main()
