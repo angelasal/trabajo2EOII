@@ -1,3 +1,16 @@
+"""
+Nodo monitor de estadisticas del ascensor (Parte 3).
+
+Se suscribe a /elevator/state, acumula mensajes recibidos, trayectos completados
+(flancos: True -> False) y la planta mas visitada, y devuelve esos datos
+a traves del servicio /elevator/get_stats. No habla directamente con el nodo elevator.
+
+Referencias del material de la asignatura:
+- practicasEOII/practica8/Practica8.pdf y min_subs.py (suscriptor a un topic).
+- tema8/UT8.pdf y service_member_function.py (servidor de servicio).
+- practicasEOII/practica9/Practica9-2.pdf (Ej. 1 servicio de consulta con peticion vacia).
+- tema9/UT9_codigo.zip (robot_navigator.py: get_pose_callback y threading.Lock).
+"""
 import threading  # Para usar Lock y proteger variables compartidas entre callbacks
 
 import rclpy  # Libreria principal de ROS2 en Python

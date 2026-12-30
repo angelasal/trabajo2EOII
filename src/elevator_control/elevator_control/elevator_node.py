@@ -1,3 +1,18 @@
+"""
+Nodo principal del ascensor simulado (Partes 2, 3 y 4).
+
+Ofrece simultaneamente los tres mecanismos de comunicacion de ROS2:
+- Topic    /elevator/state       (ElevatorState, 5 Hz)
+- Servicio /elevator/set_door    (SetDoor)
+- Accion   /elevator/go_to_floor (GoToFloor, con feedback y cancelacion en siguiente planta)
+
+Referencias del material de la asignatura:
+- practicasEOII/practica8/Practica8.pdf y min_pub.py (publicador periodico con timer).
+- practicasEOII/practica9/Practica9-2.pdf (Ej. 1 parametros, Ej. 2 validacion en servicio,
+  Ej. 3 y 4 accion con cancelacion, concurrencia y estado protegido).
+- tema8/UT8.pdf (diap. 25 servicio con validacion) y service_member_function.py.
+- tema9/UT9_V2.pdf y UT9_codigo.zip (robot_navigator.py y count_until_server.py).
+"""
 import threading  # Para usar Lock y proteger el estado compartido entre hilos/callbacks
 import math  # Para ceil/floor al calcular la siguiente planta al cancelar
 import time  # Para time.sleep y time.monotonic
@@ -17,13 +32,13 @@ CONTROL_PERIOD = 0.1   # s -> 10 feedbacks por seg
 GOAL_TOLERANCE = 1e-6  # tolerancia para evitar errores de redondeo en float
 
 class ElevatorNode(Node):
-    """Simula el estado del ascensor, lo publica a 5 Hz y ofrece el servicio de puerta."""
+    """Simula el estado del ascensor, lo publica a 5 Hz y ofrece puerta y accion de movimiento."""
 
     def __init__(self) -> None:
 
         super().__init__('elevator')
 
-        # Declaramos los 3 parametros configurables al arrancar con sus valores por defecto (nos los da el enunciado)
+        # Declaramos los 3 parametros configurables al arrancar con sus valores por defecto (enunciado)
         self.declare_parameter('num_floors', 6)    
         self.declare_parameter('speed', 1.0)       
         self.declare_parameter('initial_floor', 0) 
@@ -180,7 +195,7 @@ class ElevatorNode(Node):
                 self.get_logger().warn('Goal rechazado: ya hay un trayecto en curso.')
                 return GoalResponse.REJECT
 
-            # 4. Reservamos dentro del Lock (marcamos el ascensor como acupado)
+            # 4. Reservamos dentro del Lock (marcamos el ascensor como ocupado)
             # para que dos goals casi simultaneos nunca puedan aceptarse a la vez.
             self.goal_active = True
             # Miramos en que planta estamos ahora

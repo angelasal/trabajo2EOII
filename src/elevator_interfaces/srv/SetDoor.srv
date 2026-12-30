@@ -1,5 +1,9 @@
-bool open
+# Servicio para abrir y cerrar la puerta (/elevator/set_door)
+# Referencia: Practica9-2.pdf Ej. 2 (SetSpeed.srv) y UT8.pdf diap. 16 y 20
+# ---------- Peticion ----------
+bool open             # True para abrir la puerta, False para cerrarla
 ---
-bool success
-string message
-bool door_open
+# ---------- Respuesta ----------
+bool success          # True si la orden se ha aplicado
+string message        # Explicacion legible (incluye el motivo si se rechaza)
+bool door_open        # Estado de la puerta despues de atender la peticion

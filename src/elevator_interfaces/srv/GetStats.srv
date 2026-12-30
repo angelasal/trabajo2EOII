@@ -1,4 +1,7 @@
+# Servicio de consulta de estadisticas (/elevator/get_stats)
+# Peticion vacia ('---' en primera linea). Referencia: UT9_V2.pdf diap. 39 y UT9_codigo/GetRobotPose.srv
 ---
-int32 messages_received
-int32 trips
-int32 most_visited_floor
+# ---------- Respuesta ----------
+int32 messages_received   # Mensajes de estado recibidos desde que arranco el monitor
+int32 trips               # Trayectos terminados (veces que moving pasa de True a False)
+int32 most_visited_floor  # Planta con mas paradas (-1 si aun no se ha detenido nunca)

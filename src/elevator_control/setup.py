@@ -13,19 +13,22 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='root',
-    maintainer_email='root@todo.todo',
-    description='TODO: Package description',
+    maintainer='Ángela Sal González',
+    maintainer_email='asalgon@upv.edu.es',
+    description='Control, monitorizacion y cliente de accion de un ascensor simulado en ROS2',
     license='Apache-2.0',
     extras_require={
         'test': [
             'pytest',
         ],
     },
+    # Registro de ejecutables del paquete (nombre_ejecutable = paquete.modulo:funcion)
+    # Referencia: Practica8.pdf pag. 4, UT7.pdf diap. 37 y UT9_codigo/my_robot_actions/setup.py
     entry_points={
         'console_scripts': [
             'run_elevator = elevator_control.elevator_node:main',
             'run_monitor = elevator_control.monitor_node:main',
+            'call_elevator = elevator_control.call_elevator:main',
         ],
     },
 )
